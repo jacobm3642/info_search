@@ -6,6 +6,7 @@ let
     flask
     requests
     pip
+    fastembed
   ]);
 in
 pkgs.mkShell {
