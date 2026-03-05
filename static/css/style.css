@@ -4,3 +4,15 @@ p {
   padding-right: 15vw;
   font-size: 18px;
 }
+
+
+a {
+  text-decoration: none !important;
+  color: inherit !important;
+}
+
+#topbar {
+  color: lightgray !important; 
+  background-color: rgb(56, 55, 55);
+  padding-top: 0.1rem;
+}

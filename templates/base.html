@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+    <head> 
+        <link rel="stylesheet" href="/static/css/style.css">
+        <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+        <script src="./static/js/main.js"></script>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    </head>
+    <body>
+        <div class="container">
+            <div class="row" id="topbar">
+                <div href="/" class="col-4">
+                    <a href="/">
+                        <h4>
+                            info thing
+                        </h4>
+                    </a>
+                </div>
+                <div class="col-4 ms-auto">
+                    <a href="/upload">
+                        <button style="float: right;">upload</button>
+                    </a>
+                </div>
+            </div>
+            <div class="row">
+                {% block content %}
+
+                {% endblock %}
+            </div>
+        </div>
+    </body>
+</html>

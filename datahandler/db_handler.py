@@ -33,12 +33,7 @@ class DB_layer:
         self._cursor = None
         self.state = False
 
-    def exacute_arbitrary_query(self, query):
-        print("exacute_arbitrary_query called THIS SHOULD ONLY BE CALLED BY HARD CODED VALUES NO USER DATA")
-        res = self._cursor.execute(query)
-        return res
-
-    def insert_document_embedding(self, doc_path, content):
+    def insert_document_embedding(self, path, content):
         if not self.state:
             raise RuntimeError("Database connection not active")
 
@@ -47,8 +42,8 @@ class DB_layer:
             _, embedding_vector = next(embeddings_generator)
 
             doc_cursor = self._cursor.execute(
-                "INSERT INTO documents (docPath) VALUES (?)", 
-                (doc_path,)
+                "INSERT INTO documents (docName, docText) VALUES (?, ?)", 
+                (path, content)
                 )
             doc_id = doc_cursor.lastrowid
 
@@ -65,6 +60,10 @@ class DB_layer:
         except Exception as e:
             self._connection.rollback()
             raise RuntimeError(f"Failed to insert embedding: {e}")
+        
+    def embed_document(self, path):
+        content = read_file_with_paths(path)
+        self.insert_document_embedding(path, content)
 
     def knn_search(self, query_text, k=5):
         if not self.state:
@@ -77,7 +76,7 @@ class DB_layer:
             query_vector = query_embedding.tolist()
 
             self._cursor.execute("""
-                SELECT de.rowid, d.docPath, distance
+                SELECT de.rowid, d.docText, distance
                 FROM documents_embedings de
                 JOIN documents d ON d.ID = de.rowid
                 WHERE de.sample_embedding MATCH ? AND k = ?
@@ -90,13 +89,6 @@ class DB_layer:
             raise RuntimeError(f"KNN search failed: {e}")
 
 def read_file_with_paths(path):
-    with open(path, 'r') as f:
+    with open(f"./uploads/{path}", 'r') as f:
         content = f.read()
-    content = content.split("\n")
-    flat = []
-    for i, line in enumerate(content):
-        line = line.split('\t')
-        if len(line) == 2:
-            first_word = line[1].split()[0] if line[1].strip() else f"doc_{i}"
-            flat.append((first_word, line[1]))
-    return flat
+    return content
