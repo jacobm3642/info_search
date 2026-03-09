@@ -20,9 +20,11 @@ def read_file(path):
 def index():
     return render_template("./index.html")
 
-@app.route("/search/<query>")
-def search(query):
-    return render_template("documentViewer.html", text = db.knn_search(query, 1)[0][1])
+@app.route("/search/")
+def search():
+    query = str(request.args.get("query"))
+    count = int(request.args.get("count"))
+    return render_template("documentViewer.html", text = db.knn_search(query, count)[0][1])
 
 def allowed_file(filename):
     return '.' in filename and \
